@@ -1,4 +1,4 @@
-# Pythonic-Shit - Educational Python Applications
+# Pythonic- Educational Python Applications
 
 This directory contains educational Python applications demonstrating various programming concepts.
 

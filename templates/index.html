@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Card Generator - Educational Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="header-content">
+                <i class="fas fa-credit-card header-icon"></i>
+                <h1>Credit Card Generator</h1>
+                <p class="subtitle">Educational Tool for Learning & Testing</p>
+            </div>
+            <div class="warning-badge">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span>For Educational Use Only</span>
+            </div>
+        </header>
+
+        <!-- Main Generator Section -->
+        <main class="generator-section">
+            <div class="control-panel">
+                <h2><i class="fas fa-cog"></i> Generator Settings</h2>
+                
+                <form id="generatorForm" class="generator-form">
+                    <!-- Number of Cards -->
+                    <div class="form-group">
+                        <label for="numCards">
+                            <i class="fas fa-hashtag"></i>
+                            Number of Cards
+                        </label>
+                        <input type="number" id="numCards" name="numCards" value="1" min="1" max="100" required>
+                        <small>Generate 1-100 credit card numbers</small>
+                    </div>
+
+                    <!-- Format Options -->
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-format-list-bulleted"></i>
+                            Number Format
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="formatPlain" name="format" value="plain" checked>
+                                <label for="formatPlain">Plain (1234567890123456)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="formatSpaced" name="format" value="spaced">
+                                <label for="formatSpaced">Spaced (1234 5678 9012 3456)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="formatDashed" name="format" value="dashed">
+                                <label for="formatDashed">Dashed (1234-5678-9012-3456)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Separator Options -->
+                    <div class="form-group">
+                        <label for="separator">
+                            <i class="fas fa-arrows-alt-v"></i>
+                            Separator Between Cards
+                        </label>
+                        <select id="separator" name="separator">
+                            <option value="newline">New Line</option>
+                            <option value="space">Space</option>
+                            <option value="comma">Comma</option>
+                        </select>
+                    </div>
+
+                    <!-- Generate Button -->
+                    <button type="submit" class="generate-btn" id="generateBtn">
+                        <i class="fas fa-magic"></i>
+                        Generate Cards
+                    </button>
+                </form>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section">
+                <div class="results-header">
+                    <h2><i class="fas fa-list"></i> Generated Numbers</h2>
+                    <div class="results-actions" id="resultsActions" style="display: none;">
+                        <button class="copy-btn" id="copyBtn">
+                            <i class="fas fa-copy"></i>
+                            Copy All
+                        </button>
+                        <button class="clear-btn" id="clearBtn">
+                            <i class="fas fa-trash"></i>
+                            Clear
+                        </button>
+                    </div>
+                </div>
+
+                <div class="results-container" id="resultsContainer">
+                    <div class="placeholder">
+                        <i class="fas fa-credit-card placeholder-icon"></i>
+                        <p>Click "Generate Cards" to create random credit card numbers</p>
+                        <small>Perfect for testing forms, databases, or learning about data validation</small>
+                    </div>
+                </div>
+
+                <div class="results-info" id="resultsInfo" style="display: none;">
+                    <i class="fas fa-info-circle"></i>
+                    <span id="cardCount">0</span> cards generated
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer Section -->
+        <footer class="footer">
+            <div class="disclaimer">
+                <h3><i class="fas fa-shield-alt"></i> Important Disclaimer</h3>
+                <p>
+                    This tool generates <strong>purely random 16-digit numbers</strong> for educational and testing purposes only. 
+                    These numbers are <strong>NOT real credit card numbers</strong> and should <strong>NEVER</strong> be used for 
+                    actual transactions, fraud, or any illegal activities.
+                </p>
+                <p>
+                    Use responsibly for legitimate testing, learning, and development purposes only.
+                </p>
+            </div>
+            
+            <div class="tech-info">
+                <p><i class="fas fa-code"></i> Built with Flask, HTML5, CSS3, and JavaScript</p>
+                <p><i class="fas fa-graduation-cap"></i> Educational Project - Learn about web development, APIs, and data generation</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <i class="fas fa-sync fa-spin"></i>
+            <p>Generating cards...</p>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Success!</span>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
